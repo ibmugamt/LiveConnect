@@ -8,3 +8,4 @@ describe('generateQrDataUrl', () => {
     expect(dataUrl.length).toBeGreaterThan(200);
   });
 });
+
