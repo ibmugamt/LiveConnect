@@ -7,6 +7,10 @@ let _db: Database.Database | null = null;
 let _currentPath: string | null = null;
 
 export function getDb(dbPathOverride?: string): Database.Database {
+  if (_db && !dbPathOverride) {
+    return _db;
+  }
+
   const targetPath = dbPathOverride ?? process.env.TEST_DATABASE_PATH ?? DATABASE_PATH;
   if (_db && _currentPath !== targetPath) {
     _db.close();
